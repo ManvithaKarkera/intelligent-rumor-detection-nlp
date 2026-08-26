@@ -1,11 +1,9 @@
 torch
 torchvision
 transformers
-gradio
 lime
 Pillow
 numpy
 opencv-python-headless
 scipy
 scikit-learn
-huggingface_hub
