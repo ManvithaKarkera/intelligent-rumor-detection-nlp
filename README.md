@@ -2,8 +2,6 @@
 
 An end-to-end, explainable, multilingual, and multimodal rumor detection web application built with **PyTorch**, **Hugging Face Transformers**, **ResNet50**, **LIME**, **Grad-CAM**, and **Gradio**.
 
-🔗 **Live Demo (Hugging Face Spaces):** `<https://huggingface.co/spaces/ManvithaKarkera/rumor-detection-nlp>`  
-🤗 **Pre-trained Models (Hugging Face Hub):** [ManvithaKarkera/rumor-detection-models](https://huggingface.co/ManvithaKarkera/rumor-detection-models)
 🔗 **Live Demo:** <your-hf-space-url>(https://huggingface.co/spaces/ManvithaKarkera/rumor-detection-nlp)
 ---
 
