@@ -4,7 +4,7 @@ An end-to-end, explainable, multilingual, and multimodal rumor detection web app
 
 🔗 **Live Demo (Hugging Face Spaces):** `<https://huggingface.co/spaces/ManvithaKarkera/rumor-detection-nlp>`  
 🤗 **Pre-trained Models (Hugging Face Hub):** [ManvithaKarkera/rumor-detection-models](https://huggingface.co/ManvithaKarkera/rumor-detection-models)
-
+🔗 **Live Demo:** <your-hf-space-url>(https://huggingface.co/spaces/ManvithaKarkera/rumor-detection-nlp)
 ---
 
 ## Overview
@@ -18,7 +18,7 @@ Unverified rumors and misleading claims spread rapidly across social media, ofte
   - **LIME (Text):** Highlights word-level contributions pushing the prediction toward **Rumor** (red) or **Non-Rumor** (green), paired with a plain-English summary.
   - **Grad-CAM (Image):** Generates a visual saliency heatmap overlay (JET colormap, 60% original / 40% heatmap) on the final convolutional block (`layer4`) of ResNet50.
 - **Domain-Shift & Confidence Safeguard:** Displays a warning whenever prediction confidence falls below **0.65** or when text input is very short (< 4 words), helping flag uncertain or out-of-distribution inputs.
-- **Automatic Model Fetching:** Downloads all fine-tuned model weights directly from Hugging Face Hub at startup.
+- **Automatic Model Loading:** Loads the fine-tuned models automatically at startup.
 
 ---
 
@@ -76,7 +76,7 @@ The models were trained on **Google Colab** using three public benchmark corpora
 ## Training & Deployment Workflow
 
 1. **Model Training:** Trained using PyTorch and Hugging Face Transformers on **Google Colab** (Python 3.10, AdamW optimizer, learning rate `2e-5`, batch size `32`, cross-entropy loss, 5 epochs).
-2. **Model Hosting:** Fine-tuned artifacts (`rumor_model`, `rumor_model_multilingual`, `multimodal_artifacts/best_image_only.pth`, `multimodal_artifacts/best_multimodal_model.pth`) are hosted on Hugging Face Hub at `ManvithaKarkera/rumor-detection-models`.
+2. **Model Hosting:** Fine-tuned model artifacts are hosted on Hugging Face Hub and loaded automatically at runtime.
 3. **Web Deployment:** Deployed as an interactive **Gradio** interface on **Hugging Face Spaces** (ZeroGPU via `@spaces.GPU`).
 
 ---
@@ -102,8 +102,7 @@ cd <your-repo-folder>
 pip install -r requirements.txt
 python app.py
 ```
-
-On first launch, the app automatically downloads model weights from `ManvithaKarkera/rumor-detection-models` (requires internet access).
+On first launch, the app automatically downloads the required model weights (requires internet access).
 
 ## Disclaimer
 
