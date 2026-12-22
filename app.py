@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 import spaces
 import os, re, time
 import numpy as np
